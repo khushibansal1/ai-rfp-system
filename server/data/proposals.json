@@ -1,0 +1,126 @@
+[
+  {
+    "id": 1764767841304,
+    "vendor_email": "\"2022 12015\" <202212015@dau.ac.in>",
+    "subject": "RFP Reply",
+    "raw_message": "Hello Team,\n\nWe propose the following:\n\nTotal price: ₹120,000\nTimeline: 3–4 weeks\nPayment: 50% upfront, 50% on delivery\nWarranty: 6 months\nDiscount: 5%\n\nRegards,\nBlueTech Vendor Solutions",
+    "extracted": {
+      "vendorName": "BlueTech Vendor Solutions",
+      "contactEmail": "",
+      "services": [],
+      "pricing": {
+        "currency": "INR",
+        "amount": 114000
+      }
+    },
+    "received_at": "2025-12-03T13:17:21.304Z"
+  },
+  {
+    "id": 1764776161790,
+    "vendor_email": "\"2022 12015\" <202212015@dau.ac.in>",
+    "subject": "RFP Reply",
+    "raw_message": "Hello Team,\n\nWe propose the following:\n\nTotal price: ₹220,000\nTimeline: 3–4 weeks\nPayment: 50% upfront, 50% on delivery\nWarranty: 6 months\nDiscount: 5%\n\nRegards,\nAmazia vendor solution",
+    "extracted": {
+      "vendorName": "Amazia vendor solution",
+      "contactEmail": "",
+      "services": [],
+      "pricing": {
+        "currency": "INR",
+        "amount": 209000
+      }
+    },
+    "received_at": "2025-12-03T15:36:01.790Z"
+  },
+  {
+    "id": 1764777945966,
+    "vendor_email": "\"2022 12015\" <202212015@dau.ac.in>",
+    "subject": "RFP Reply",
+    "raw_message": "Hello Team,\n\nWe propose the following:\n\nTotal price: ₹220,000\nTimeline: 3–4 weeks\nPayment: 50% upfront, 50% on delivery\nWarranty: 6 months\nDiscount: 5%\n\nRegards,\nAmazia vendor solution",
+    "extracted": {
+      "vendorName": "Amazia vendor solution",
+      "contactEmail": "",
+      "services": [],
+      "pricing": {
+        "currency": "INR",
+        "amount": 220000
+      }
+    },
+    "received_at": "2025-12-03T16:05:45.966Z"
+  },
+  {
+    "id": 1764778749784,
+    "vendor_email": "bansal.khushi1234@gmail.com",
+    "subject": "New RFP Request",
+    "raw_message": "Hello khushi,\n     \nYou have received a new RFP:\n \n{\n  \"items\": [\n    {\n      \"name\": \"Laptops\",\n      \"quantity\": 20,\n      \"specifications\": \"16GB RAM\"\n    },\n    {\n      \"name\": \"Monitors\",\n      \"quantity\": 15,\n      \"specifications\": \"27-inch\"\n    }\n  ],\n  \"budget\": \"$50,000\",\n  \"delivery_time\": \"30 days\",\n  \"payment_terms\": \"net 30\",\n  \"warranty\": \"1 year\"\n}\n \nPlease reply with your quote.\n \nThanks!",
+    "extracted": {
+      "vendorName": "Tech Solutions",
+      "contactEmail": "info@techsolutions.com",
+      "services": [
+        "Laptop and Monitor Supply",
+        "Warranty and Support"
+      ],
+      "pricing": {
+        "currency": "USD",
+        "amount": 48000
+      }
+    },
+    "received_at": "2025-12-03T16:19:09.784Z"
+  },
+  {
+    "id": 1764779122688,
+    "vendor_email": "bansal.khushi1234@gmail.com",
+    "subject": "New RFP Request",
+    "raw_message": "Hello khushi,\n     \nYou have received a new RFP:\n \n{\n  \"items\": [\n    {\n      \"name\": \"Laptops\",\n      \"quantity\": 20,\n      \"specifications\": \"16GB RAM\"\n    },\n    {\n      \"name\": \"Monitors\",\n      \"quantity\": 15,\n      \"specifications\": \"27-inch\"\n    }\n  ],\n  \"budget\": \"$50,000\",\n  \"delivery_time\": \"30 days\",\n  \"payment_terms\": \"net 30\",\n  \"warranty\": \"1 year\"\n}\n \nPlease reply with your quote.\n \nThanks!",
+    "extracted": {
+      "vendorName": "Tech Solutions",
+      "contactEmail": "info@techsolutions.com",
+      "services": [
+        "Hardware Supply",
+        "Warranty Support"
+      ],
+      "pricing": {
+        "currency": "USD",
+        "amount": 48000
+      }
+    },
+    "received_at": "2025-12-03T16:25:22.688Z"
+  },
+  {
+    "id": 1764854339708,
+    "vendor_email": "bansal.khushi1234@gmail.com",
+    "subject": "New RFP Request",
+    "raw_message": "Hello khushi,\n     \nYou have received a new RFP:\n \n{\n  \"items\": [\n    {\n      \"name\": \"Laptops\",\n      \"quantity\": 20,\n      \"specifications\": \"16GB RAM\"\n    },\n    {\n      \"name\": \"Monitors\",\n      \"quantity\": 15,\n      \"specifications\": \"27-inch\"\n    }\n  ],\n  \"budget\": \"$50,000\",\n  \"delivery_time\": \"30 days\",\n  \"payment_terms\": \"net 30\",\n  \"warranty\": \"1 year\"\n}\n \nPlease reply with your quote.\n \nThanks!",
+    "extracted": {
+      "vendorName": "Tech Solutions",
+      "contactEmail": "info@techsolutions.com",
+      "services": [
+        "Hardware Supply",
+        "Warranty Support"
+      ],
+      "pricing": {
+        "currency": "USD",
+        "amount": 48000
+      }
+    },
+    "received_at": "2025-12-04T13:18:59.708Z"
+  },
+  {
+    "id": 1764854611485,
+    "vendor_email": "bansal.khushi1234@gmail.com",
+    "subject": "New RFP Request",
+    "raw_message": "Hello khushi,\n     \nYou have received a new RFP:\n \n{\n  \"items\": [\n    {\n      \"name\": \"Laptops\",\n      \"quantity\": 20,\n      \"specifications\": \"16GB RAM\"\n    },\n    {\n      \"name\": \"Monitors\",\n      \"quantity\": 15,\n      \"specifications\": \"27-inch\"\n    }\n  ],\n  \"budget\": \"$50,000\",\n  \"delivery_time\": \"30 days\",\n  \"payment_terms\": \"net 30\",\n  \"warranty\": \"1 year\"\n}\n \nPlease reply with your quote.\n \nThanks!",
+    "extracted": {
+      "vendorName": "Tech Solutions",
+      "contactEmail": "info@techsolutions.com",
+      "services": [
+        "Laptop and Monitor Supply",
+        "Warranty and Support"
+      ],
+      "pricing": {
+        "currency": "USD",
+        "amount": 48000
+      }
+    },
+    "received_at": "2025-12-04T13:23:31.485Z"
+  }
+]
