@@ -57,6 +57,45 @@ function App() {
   return (
     <div className="app-container">
       <h1 className="title">📦 Vendor Management System</h1>
+      <section className="card">
+        <h2>RFP Natural Language → JSON</h2>
+        <textarea
+          rows={6}
+          value={input}
+          onChange={e => setInput(e.target.value)}
+          placeholder="Describe your procurement need..."
+        />
+
+        <button className="btn primary" onClick={handleSubmit}>
+          Convert
+        </button>
+
+        {result && <pre className="json">{JSON.stringify(result, null, 2)}</pre>}
+      </section>
+
+      {comparison && (
+        <section className="card highlight">
+          <h3>🏆 Recommended Vendor</h3>
+
+          <p><strong>Winner:</strong> {comparison.bestVendor}</p>
+          <p><strong>Reason:</strong> {comparison.reason}</p>
+
+          <h4>📊 Vendor Scorecard</h4>
+          <ul>
+            {(comparison.scoreCard || []).map((v, index) => (
+              <li key={index} className="score-item">
+                <strong>{v.vendor}</strong> — Score: {v.score}
+                {v.strengths?.length > 0 && (
+                  <p><strong>Strengths:</strong> {v.strengths.join(", ")}</p>
+                )}
+                {v.weaknesses?.length > 0 && (
+                  <p><strong>Weaknesses:</strong> {v.weaknesses.join(", ")}</p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="card">
         <h2>Add Vendor</h2>
@@ -102,45 +141,7 @@ function App() {
         </button>
       </section>
 
-      <section className="card">
-        <h2>RFP Natural Language → JSON</h2>
-        <textarea
-          rows={6}
-          value={input}
-          onChange={e => setInput(e.target.value)}
-          placeholder="Describe your procurement need..."
-        />
-
-        <button className="btn primary" onClick={handleSubmit}>
-          Convert
-        </button>
-
-        {result && <pre className="json">{JSON.stringify(result, null, 2)}</pre>}
-      </section>
-
-      {comparison && (
-        <section className="card highlight">
-          <h3>🏆 Recommended Vendor</h3>
-
-          <p><strong>Winner:</strong> {comparison.bestVendor}</p>
-          <p><strong>Reason:</strong> {comparison.reason}</p>
-
-          <h4>📊 Vendor Scorecard</h4>
-          <ul>
-            {(comparison.scoreCard || []).map((v, index) => (
-              <li key={index} className="score-item">
-                <strong>{v.vendor}</strong> — Score: {v.score}
-                {v.strengths?.length > 0 && (
-                  <p><strong>Strengths:</strong> {v.strengths.join(", ")}</p>
-                )}
-                {v.weaknesses?.length > 0 && (
-                  <p><strong>Weaknesses:</strong> {v.weaknesses.join(", ")}</p>
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      
     </div>
   );
 }
