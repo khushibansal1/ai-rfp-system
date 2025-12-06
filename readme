@@ -1,0 +1,179 @@
+# 🚀 AI-Powered RFP Management System
+
+An intelligent, automated **Request for Proposal (RFP)** management platform built with **Node.js, Express, React, Nodemailer, IMAP, and AI (GroqAI)**.
+
+This system handles email parsing, proposal structuring, vendor communication, and automated proposal comparison, streamlining the entire procurement process.
+
+---
+
+## 📘 Overview
+
+This platform streamlines the entire RFP lifecycle by leveraging AI and robust email communication tools:
+
+* ✔ **Convert natural language inputs** into structured RFPs.
+* ✔ **Manage vendors** and send RFPs with one click.
+* ✔ Automatically **listen for vendor replies**.
+* ✔ **Parse emails** and extract proposal info using AI.
+* ✔ **Compare proposals** meaningfully using AI.
+* ✔ **Save all data** in the filesystem for persistence.
+
+---
+
+## ✨ Core Features
+
+### 📝 1. Create RFPs (Natural → Structured Format)
+
+The user enters procurement details in simple English. The **AI converts this input into a clean, structured JSON format**. This Structured RFP JSON is the core object, reused for:
+* Sending out professional RFP emails.
+* Saving standardized data.
+* Comparing vendor proposals consistently.
+
+### 👥 2. Vendor Management + Sending RFP Emails
+
+Maintain a centralized list of vendors, each with: **Name**, **Email**, and any additional metadata.
+
+* Select vendors for a specific RFP.
+* The system uses **Nodemailer** to email the selected vendors.
+
+### 📧 3. Automated Email Listener
+
+The system continuously listens for incoming emails using **IMAP** where the **Subject contains “RFP”**.
+
+When a vendor reply is detected:
+* Extract the email content.
+* Use the **AI** to parse the unstructured reply into structured proposal data.
+* Save the structured output to the `/data` directory.
+* Trigger later comparison automatically.
+
+### 🔍 4. Proposal Comparison
+
+Compare proposals across multiple vendors using the **AI model**.
+
+The AI highlights key differences and insights:
+* **Pricing differences**
+* **Feature differences**
+* **Missing details**
+* **Best vs. poor matches** against the original RFP requirements.
+
+---
+
+## 📦 Tech Stack / Requirements
+
+| Component | Stack | Purpose |
+| :--- | :--- | :--- |
+| **Backend** | Node.js, Express | API Endpoints, Logic, Server Control |
+| **Frontend** | React | User Interface (RFP creation, Vendor List, Comparison View) |
+| **Email Send** | Nodemailer | Sending structured RFPs to vendors |
+| **Email Listen** | IMAP (imap-simple, mailparser) | Automated detection of replies |
+| **Intelligence** | Groq / OpenAI | Text conversion, data extraction, proposal comparison |
+| **Data** | Filesystem (fspath) | Vendor lists and structured proposals |
+
+### Backend Dependencies (`package.json` excerpt)
+```json
+{
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "nodemailer": "^6.9.13",
+    "imap-simple": "^5.1.0",
+    "mailparser": "^3.7.1",
+    "dotenv": "^16.4.5",
+    "openai": "^4.38.2",
+    "axios": "^1.6.8",
+    "fspath": "^1.0.3"
+  }
+}
+
+### Frontend Dependencies (`package.json` excerpt)
+
+{
+  "dependencies": {
+    "react": "^18.2.0",
+    "axios": "^1.6.8",
+    "react-dom": "^18.2.0",
+    "react-scripts": "5.0.1"
+  }
+}
+
+---
+
+### 📦 Installation Commands
+
+Install the necessary dependencies in both the `server` (backend) and `client` (frontend) directories.
+
+```bash
+# Run this command in the project root directory, then navigate into 'server' and 'client' 
+# and run it again in each.
+npm install
+
+---
+
+### 🛠️ Configuration and Setup
+
+### 1. Backend Setup — Node.js + Express
+
+Navigate to the **`server`** folder and create a file named **`.env`** to configure the backend service.
+
+```code
+EMAIL_USER=your-email@example.com
+EMAIL_PASS=your-email-password-or-app-password
+# AI Model (Groq or OpenAI)
+GROQ_API_KEY=your-groq-or-openai-api-key
+GROQ_MODEL=llama-3.3-70b-versatile # Example AI model to use
+PORT=3001
+
+Note: For Gmail, you typically need to use an App Password instead of your standard account password for programmatic access.
+
+---
+
+### 2. Frontend Setup — React
+
+Navigate to the **`client`** folder and create a file named **`.env`** to connect the React application to the backend API.
+
+```code
+REACT_APP_API_URL=http://localhost:3001
+
+---
+
+## ▶️ Running the Application
+
+### Start Backend (Server)
+
+Open a terminal, navigate to the **`/server`** directory, and run the following command:
+
+```bash
+node server.js
+
+The backend server will be running at: 👉 http://localhost:3001
+
+---
+
+### Start Frontend (Client)
+
+Open a **separate** terminal, navigate to the **`/client`** directory, and run the following command:
+
+```bash
+npm start
+
+---
+
+### 📡 API Endpoints
+
+The following API endpoints are available on the backend server (`http://localhost:3001`):
+
+| Method | Endpoint | Description | Example Request Body |
+| :--- | :--- | :--- | :--- |
+| **`GET`** | `/vendors` | Retrieve all saved vendors. | N/A |
+| **`POST`**| `/vendors` | Add a new vendor to the database. | `{"name": "Vendor Name", "email": "vendor@example.com"}` |
+| **`POST`**| `/rfp/send` | Create structured RFP and send emails to selected vendors. | `{"natural_language_input": "...", "vendor_emails": ["a@a.com"]}` |
+| **`POST`**| `/compare` | Compare two structured proposals using AI. | `{"proposalA": { ... }, "proposalB": { ... }}` |
+
+---
+
+## 🗂 Data Storage
+
+All structured proposals (incoming from vendors and outgoing RFPs) are saved automatically on the filesystem in the following directory:
+
+- `/data`
+
+Files are **timestamped** for easier tracking and organization.
